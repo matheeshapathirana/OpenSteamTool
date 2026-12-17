@@ -1,6 +1,6 @@
 # Derived by the OpenSteamTool metadata workflow for steamclient64.dll sha256 ab7eded105e9c88bcd7a45fb34fc52a339ac99142725c53265ae98bf49f4d6b5.
 # Entries were carried forward from earlier builds and checked against
-# function boundaries in this DLL. Not derived: ProcessPendingLicenseUpdates, KeyValues_ReadAsBinary, GetOrAddAppData, KeyValues_FindOrCreateKey.
+# function boundaries in this DLL. Hand-verified against build 1794536281 (callers, vtable slots, strings): ProcessPendingLicenseUpdates, KeyValues_ReadAsBinary, GetOrAddAppData, KeyValues_FindOrCreateKey.
 
 # derived: exact, consistent with neighbours
 [0x02DF23BC]
@@ -127,3 +127,27 @@ sig = "48 89 5C 24 20 89 54 24 10 55 56 57 48 83 EC 20"
 name = "BuildSpawnEnvBlock"
 rva = "0xB6F5B0"
 sig = "4C 89 4C 24 20 4C 89 44 24 18 48 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 88 FB FF FF"
+
+# hand-verified
+[0x103B52AA]
+name = "ProcessPendingLicenseUpdates"
+rva = "0xABE950"
+sig = "48 89 4C 24 08 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 E1 48 81 EC 98 00 00 00 83 B9 08 26 00 00 00"
+
+# hand-verified
+[0x2434A8BA]
+name = "KeyValues_ReadAsBinary"
+rva = "0xE6C1C0"
+sig = "48 8B C4 44 88 48 20 44 89 40 18 55"
+
+# hand-verified
+[0xCC79542C]
+name = "GetOrAddAppData"
+rva = "0x590D60"
+sig = "89 54 24 10 48 83 EC 48 48 8B 05 ?? ?? ?? ?? 48 89 6C 24 38 48 8B E9 48 89 74 24 30"
+
+# hand-verified
+[0xED5ED0C8]
+name = "KeyValues_FindOrCreateKey"
+rva = "0xE68CB0"
+sig = "48 8B C4 48 89 48 08 53 48 81 EC 60 04 00 00"
